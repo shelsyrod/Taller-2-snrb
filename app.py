@@ -22,7 +22,10 @@ app.config.suppress_callback_exceptions = True
 # Load data from csv
 def load_data():
     # To do: Completar la función 
-    
+    df = pd.read_csv('datos_energia.csv')
+    df['time'] = pd.to_datetime(df['time'])
+    df.set_index('time', inplace=True)
+    return df
 
 # Cargar datos
 data = load_data()
@@ -241,3 +244,7 @@ def update_output_div(date, hour, proy):
 # Run the server
 if __name__ == "__main__":
     app.run(debug=True)
+
+# primer commit
+
+## modificacion en la rama creada desde el git de un compañero
